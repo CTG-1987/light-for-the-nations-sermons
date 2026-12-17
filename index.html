@@ -85,6 +85,9 @@ footer{color:var(--muted);font-size:.82rem;text-align:center;padding:10px 20px 3
 a.btnlink{display:inline-block;text-align:center;text-decoration:none;border:1px solid var(--accent);color:var(--accent);background:#fff;border-radius:8px;padding:9px 14px;white-space:nowrap}
 .loading{opacity:.55}
 .songs{display:block;font-size:.8rem;color:var(--muted);margin-top:.15rem}
+
+.det.txb{display:inline-block;padding:1px 7px;border:1px solid currentColor;border-radius:999px;text-decoration:none}
+.det.txb::before{content:'\1F4C4 ';font-size:.9em}
 </style>
 </head>
 <body>
@@ -115,6 +118,7 @@ a.btnlink{display:inline-block;text-align:center;text-decoration:none;border:1px
         <select id="church"><option value="">All churches</option><option value="2">Jesus Harvest Church</option><option value="3">Sharon Reformed Church</option><option value="5">Clarkstown Reformed Church</option><option value="6">New Life Community Church</option><option value="9">Minisink Reformed Church</option><option value="11">Addisville Reformed Church</option><option value="12">Sunrise Community Church</option><option value="14">Hope Church</option><option value="15">Newtown Reformed Church</option></select></div>
       <div class="field"><label for="year">Year</label>
         <select id="year"><option value="">All years</option><option value="2026">2026</option><option value="2025">2025</option><option value="2024">2024</option><option value="2023">2023</option><option value="2022">2022</option><option value="2021">2021</option><option value="2020">2020</option><option value="2019">2019</option><option value="2018">2018</option><option value="2017">2017</option></select></div>
+      <label class="check" for="txs"><input type="checkbox" id="txs"> Also search transcripts</label>
       <label class="check" for="others"><input type="checkbox" id="others"> Include upcoming &amp; other uploads</label>
       <a class="btnlink" href="data/light-for-the-nations-sermons.csv" download>Download CSV</a>
     </div>
@@ -133,6 +137,7 @@ a.btnlink{display:inline-block;text-align:center;text-decoration:none;border:1px
       <span class="pinfo" id="pinfo" aria-live="polite"></span>
       <button type="button" id="next" class="secondary">Next →</button>
     </nav>
+    <section class="txres" id="txres" hidden aria-live="polite"></section>
   </section>
   <section class="dir" aria-labelledby="dir-h">
     <details class="card dirbox">
@@ -147,14 +152,15 @@ a.btnlink{display:inline-block;text-align:center;text-decoration:none;border:1px
     </details>
   </section>
 </main>
-<footer>Compiled from each church's public YouTube channel (YouTube Data API listings; no transcripts) and public church-website sermon archives, with sermon details and song titles from public church bulletins only where the service matches clearly. Pastor and scripture are shown only when the source lists them. Page built Dec 17, 2026 12:09 AM ET. <a class="corr" href="correction.html" rel="nofollow">Send a correction</a> · <a class="sugg" href="suggest.html" rel="nofollow">Suggest a feature</a> · <a class="howto" href="https://ctg-1987.github.io/how-to.html">How to use this site</a></footer>
-<script type="application/json" id="meta">{"churches":["Gardiner Christian Church","The Brick Church","Jesus Harvest Church","Sharon Reformed Church","New Prospect Church","Clarkstown Reformed Church","New Life Community Church","Comunidad Shalom","The First Reformed Church of the Palisades","Minisink Reformed Church","Brick Reformed Church","Addisville Reformed Church","Sunrise Community Church","Harvest Christian Community Church","Hope Church","Newtown Reformed Church"],"years":["2026","2025","2024","2023","2022","2021","2020","2019","2018","2017"],"counts":{"2":{"2026":[46,53],"2025":[52,52],"2024":[48,48],"2023":[26,26]},"3":{"2026":[44,64],"2025":[47,95]},"5":{"2026":[90,135],"2025":[53,56],"2024":[54,57],"2023":[56,59],"2022":[79,102],"2021":[83,305],"2020":[105,434]},"6":{"2026":[82,86],"2025":[56,57],"2024":[50,51],"2023":[46,46],"2022":[51,52],"2021":[49,50],"2020":[36,57]},"11":{"2026":[52,55],"2025":[54,56],"2017":[1,1]},"12":{"2026":[50,58],"2025":[52,52],"2024":[61,63],"2023":[60,61],"2022":[56,58],"2021":[55,58],"2020":[49,64]},"15":{"2026":[51,53],"2025":[53,54],"2024":[55,56],"2023":[56,57],"2022":[54,55],"2021":[54,55],"2020":[44,45]},"9":{"2026":[26,26]},"14":{"2018":[43,43],"2019":[51,51],"2020":[53,53],"2021":[52,52],"2022":[51,51],"2023":[51,51],"2024":[53,53],"2025":[49,49],"2026":[50,50],"2017":[2,2]}},"yearSizes":{"2026":580,"2025":471,"2024":328,"2023":300,"2022":318,"2021":520,"2020":653,"2019":51,"2018":43,"2017":3},"version":"202612170009","sp":1}</script>
+<footer>Compiled from each church's public YouTube channel (YouTube Data API listings; no transcripts) and public church-website sermon archives, with sermon details and song titles from public church bulletins only where the service matches clearly. Pastor and scripture are shown only when the source lists them. Page built Dec 17, 2026 2:34 PM ET. <a class="corr" href="correction.html" rel="nofollow">Send a correction</a> · <a class="sugg" href="suggest.html" rel="nofollow">Suggest a feature</a> · <a class="howto" href="https://ctg-1987.github.io/how-to.html">How to use this site</a></footer>
+<script type="application/json" id="meta">{"churches":["Gardiner Christian Church","The Brick Church","Jesus Harvest Church","Sharon Reformed Church","New Prospect Church","Clarkstown Reformed Church","New Life Community Church","Comunidad Shalom","The First Reformed Church of the Palisades","Minisink Reformed Church","Brick Reformed Church","Addisville Reformed Church","Sunrise Community Church","Harvest Christian Community Church","Hope Church","Newtown Reformed Church"],"years":["2026","2025","2024","2023","2022","2021","2020","2019","2018","2017"],"counts":{"2":{"2026":[46,53],"2025":[52,52],"2024":[48,48],"2023":[26,26]},"3":{"2026":[44,64],"2025":[47,95]},"5":{"2026":[90,135],"2025":[53,56],"2024":[54,57],"2023":[56,59],"2022":[79,102],"2021":[83,305],"2020":[105,434]},"6":{"2026":[82,86],"2025":[56,57],"2024":[50,51],"2023":[46,46],"2022":[51,52],"2021":[49,50],"2020":[36,57]},"11":{"2026":[52,55],"2025":[54,56],"2017":[1,1]},"12":{"2026":[50,58],"2025":[52,52],"2024":[61,63],"2023":[60,61],"2022":[56,58],"2021":[55,58],"2020":[49,64]},"15":{"2026":[51,53],"2025":[53,54],"2024":[55,56],"2023":[56,57],"2022":[54,55],"2021":[54,55],"2020":[44,45]},"9":{"2026":[26,26]},"14":{"2018":[43,43],"2019":[51,51],"2020":[53,53],"2021":[52,52],"2022":[51,51],"2023":[51,51],"2024":[53,53],"2025":[49,49],"2026":[50,50],"2017":[2,2]}},"yearSizes":{"2026":580,"2025":471,"2024":328,"2023":300,"2022":318,"2021":520,"2020":653,"2019":51,"2018":43,"2017":3},"version":"202612171434","sp":1,"tx":1363}</script>
 <script>function SGK(t){t=String(t||'');try{t=t.normalize('NFKD').replace(/[\u0300-\u036f]/g,'');}catch(e){}var m=t.toLowerCase().replace(/[\u2018\u2019'\x60]/g,'').match(/[a-z0-9]+/g);return m?m.join('-').slice(0,80).replace(/-+$/,''):'';}
 function SGL(sp,a){a.forEach(function(t,i){if(i)sp.appendChild(document.createTextNode(' \u00b7 '));var k=SGK(t);if(k){var x=document.createElement('a');x.href='songs/'+k+'.html';x.textContent=t;sp.appendChild(x);}else sp.appendChild(document.createTextNode(t));});}
 (function(){
 "use strict";
 var M = JSON.parse(document.getElementById('meta').textContent);
 var SPG = M.sp ? 1 : 0;
+var TXS = {}, TXP = M.tx ? fetch('data/tx.json?v=' + M.version).then(function(r){ return r.ok ? r.json() : []; }).then(function(a){ a.forEach(function(v){ TXS[v] = 1; }); }, function(){}) : Promise.resolve();
 function sgOf(r){ if (!SPG) return ''; if (r[12]) return r[12]; if (!r[7]) return ''; var m = /[?&]v=([\w-]{11})/.exec(r[6] || ''); return m ? m[1] : ''; }
 var CH = M.churches, PER = 50, MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 var $ = function(id){ return document.getElementById(id); };
@@ -165,7 +171,7 @@ function num(n){ return n.toLocaleString('en-US'); }
 function fmtDate(n){ var t = String(n); return MON[+t.slice(4,6)-1] + ' ' + (+t.slice(6,8)) + ', ' + t.slice(0,4); }
 function el(tag, cls, text){ var x = document.createElement(tag); if (cls) x.className = cls; if (text != null) x.textContent = text; return x; }
 function chunk(y){
-  if (!chunks[y]) chunks[y] = fetch('data/y' + y + '.json?v=' + M.version).then(function(r){ if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+  if (!chunks[y]) chunks[y] = TXP.then(function(){ return fetch('data/y' + y + '.json?v=' + M.version); }).then(function(r){ if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
     .catch(function(e){ delete chunks[y]; throw e; });
   return chunks[y];
 }
@@ -196,6 +202,7 @@ function render(rows, total, pages, start){
     if (r[3]) tt.appendChild(el('span', 'alt', r[3]));
     if (r[11]) { var sgx = el('span', 'songs', 'Songs: '); SGL(sgx, r[11].split(' \u00b7 ')); tt.appendChild(sgx); }
     if (sg && r[6]) { var dl = el('a', 'det', /(?:youtube\.com|youtu\.be)\//.test(r[6]) ? 'YouTube' : 'Source'); dl.href = r[6]; dl.target = '_blank'; dl.rel = 'noopener noreferrer'; tt.appendChild(dl); }
+    var tsg = sgOf(r), tvm = /[?&]v=([\w-]{11})/.exec(r[6] || ''); if (tsg && tvm && TXS[tvm[1]]) { var txl = el('a', 'det txb', 'Transcript'); txl.href = 's/' + tsg + '.html#transcript'; txl.title = 'Read the transcript'; tt.appendChild(txl); }
     tr.appendChild(tt);
     tr.appendChild(el('td', 'pastor', r[4]));
     tr.appendChild(el('td', 'scr', r[5]));
@@ -271,6 +278,29 @@ function top(){ var t = $('archive'); if (t && t.scrollIntoView) t.scrollIntoVie
 fo.dispatchEvent(new Event('change'));
 })();
 </script>
+<style>.txres{margin-top:18px}.txres h3{margin:0 0 6px;font-size:1.05rem}.txres ul{list-style:none;margin:0;padding:0}.txres li{padding:9px 0;border-top:1px solid #d9e3e5}.txres li small{display:block;color:#5d6a6f;font-size:.82rem}.txres .pn{font-size:.88rem;margin-top:3px}.txres mark{background:#fff2a8}.txres button{margin-top:8px;min-height:40px}</style>
+<script>(function(){var q=document.getElementById('q'),cb=document.getElementById('txs'),fc=document.getElementById('church'),fy=document.getElementById('year'),box=document.getElementById('txres');if(!q||!cb||!box)return;
+var pf=null,pl=null,tok=0,deb=null,R=null,PER=20;
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;}
+function load(){if(pf)return Promise.resolve(pf);if(!pl)pl=fetch('tsearch/shards.json?v='+Date.now().toString().slice(0,7)).then(function(r){return r.json();}).then(function(j){var sh=j.shards||['0'];return import(new URL('tsearch/'+sh[0]+'/pagefind.js',document.baseURI).href).then(function(m){return m.options({excerptLength:28}).then(function(){return sh.slice(1).reduce(function(p,x){return p.then(function(){return m.mergeIndex(new URL('tsearch/'+x+'/',document.baseURI).href);});},Promise.resolve());}).then(function(){pf=m;return m;});});}).catch(function(e){pl=null;throw e;});return pl;}
+function run(){var my=++tok,t=q.value.trim();box.textContent='';if(!cb.checked||t.length<3){box.hidden=true;if(cb.checked&&t.length)box.hidden=false,box.appendChild(el('p','txst','Type at least 3 letters to search the transcripts.'));return;}
+ box.hidden=false;box.appendChild(el('h3',null,'Transcript matches'));var st=el('p','txst','Searching transcripts\u2026');box.appendChild(st);
+ var f={};if(fc&&fc.value!=='')f.church=fc.value;if(fy&&fy.value)f.year=fy.value;
+ load().then(function(m){return m.search(t,{filters:f});}).then(function(r){if(my!==tok)return;R={list:r.results,seen:{},pos:0,my:my,n:0,ul:box.appendChild(el('ul','txl')),st:st};more();})
+ .catch(function(){if(my===tok)st.textContent='Transcript search could not be loaded. Check your connection and try again.';});}
+function more(){var want=PER,old=box.querySelector('button.txm');if(old)old.remove();R.st.textContent='Searching transcripts\u2026';
+ (function step(){if(R.my!==tok)return;var s0=R.pos,sl=R.list.slice(s0,s0+30);
+  Promise.all(sl.map(function(x){return x.data();})).then(function(ds){if(R.my!==tok)return;var i;
+   for(i=0;i<ds.length&&want>0;i++){var m=ds[i].meta||{};if(!m.h||R.seen[m.h])continue;R.seen[m.h]=1;want--;R.n++;
+    var li=el('li'),a=el('a',null,m.t||'(untitled)');a.href=m.h+'#transcript';li.appendChild(a);li.appendChild(el('small',null,(m.c||'')+(m.d?' \u00b7 '+m.d:'')));
+    var p=el('div','pn');p.innerHTML='\u2026'+(ds[i].excerpt||'')+'\u2026';li.appendChild(p);R.ul.appendChild(li);}
+   R.pos=s0+i;if(want>0&&R.pos<R.list.length)return step();
+   R.st.textContent=R.n?'':'No transcript matches.';
+   if(R.pos<R.list.length){var b=el('button','btn txm','Show more transcript matches');b.type='button';b.addEventListener('click',more);box.appendChild(b);}});})();}
+function later(){clearTimeout(deb);deb=setTimeout(run,350);}
+q.addEventListener('input',later);cb.addEventListener('change',run);if(fc)fc.addEventListener('change',later);if(fy)fy.addEventListener('change',later);
+q.addEventListener('focus',function(){if(cb.checked)load().catch(function(){});});
+})();</script>
 <script src="scripture-links.js?v=3cb7cfd6" defer></script>
 <script>(function(){var H='#toggle-goatcounter';function show(m,ok){var d=document.createElement('div');d.setAttribute('role','status');d.style.cssText='position:fixed;top:0;left:0;right:0;z-index:2147483647;box-sizing:border-box;padding:18px 60px 18px 16px;color:#fff;background:'+(ok?'#14532d':'#7f1d1d')+';font:600 20px/1.35 -apple-system,system-ui,Helvetica,Arial,sans-serif;box-shadow:0 4px 18px rgba(0,0,0,.35)';var t=document.createElement('span');t.textContent=m;d.appendChild(t);var p=location.pathname.split('/')[1];if(p){var a=document.createElement('a');a.href='/'+p+'/counting.html';a.textContent=' Check status';a.style.cssText='color:#fff;text-decoration:underline;font-weight:600;white-space:nowrap';d.appendChild(a);}var b=document.createElement('button');b.type='button';b.textContent='×';b.setAttribute('aria-label','Close');b.style.cssText='position:absolute;top:6px;right:6px;width:44px;height:44px;border:0;border-radius:22px;background:rgba(255,255,255,.25);color:#fff;font:700 28px/1 -apple-system,system-ui,sans-serif;cursor:pointer';b.onclick=function(){d.parentNode&&d.parentNode.removeChild(d)};d.appendChild(b);(document.body||document.documentElement).appendChild(d);}function run(){if(location.hash!==H)return;var r;try{if(localStorage.getItem('skipgc')==='t'){localStorage.removeItem('skipgc');r=1}else{localStorage.setItem('skipgc','t');r=0}}catch(e){r=-1}show(r===0?'Your visits are NOT counted on this browser (both sermon sites).':r===1?'Your visits ARE counted again on this browser.':'This browser would not let the site save the setting (private browsing?). Use the status page instead.',r===0);try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}run();window.addEventListener('hashchange',run);})();</script><script data-goatcounter="https://harvestsermons.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <!--plinks--><script src="preacher-links.js" defer></script>
