@@ -128,7 +128,7 @@ function draw(){
   if(list.length>n){var m=el('button','more','Show more ('+(list.length-n)+' left)');m.type='button';m.addEventListener('click',function(){shown+=60;draw();});box.appendChild(m);}
 }
 incl.addEventListener('change',function(){shown=40;draw();});draw();
-var SG={"hMGfn1ceBE4":["Word of God Speak"],"Uqfjdvo_5NI":["America the Beautiful","Amazing Grace"],"i2ecsDFlfcg":["Yes I Will"],"8N870tsSxus":["Amazing Grace (My Chains are Gone)"],"41bc8Od_N6g":["Good, Good Father"],"G9jPeiAhFpQ":["God With Us"],"2llXHropbrY":["Death Was Arrested"]};
+var SG={"hMGfn1ceBE4":["Word of God Speak"],"Uqfjdvo_5NI":["America the Beautiful","Amazing Grace"],"i2ecsDFlfcg":["Yes I Will"],"8N870tsSxus":["Amazing Grace (My Chains are Gone)"],"41bc8Od_N6g":["Good, Good Father"],"G9jPeiAhFpQ":["God With Us"],"2llXHropbrY":["Death Was Arrested"],"_yPVTAErGUg":["Living Hope"]};
 window.PSV=function(){var inc=document.getElementById('incl'),o=ROWS.filter(function(r){return r[6]||(inc&&inc.checked);});return{label:'sermons at this church',items:PSROWS(o,{church:false,base:'../',tx:null})};};
 if(typeof draw==='function'){var _d=draw;draw=function(){_d.apply(this,arguments);window.PSR&&window.PSR();};}
 
