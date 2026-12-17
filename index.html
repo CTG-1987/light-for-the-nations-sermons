@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="description" content="Sermon archive for the Light for the Nations network of the Alliance of Reformed Churches: titles, dates, preachers, scripture and links from public church sources.">
+<title>Light for the Nations Sermons (ARC)</title>
+<style>
+:root{--bg:#f8f6f2;--card:#fffefc;--ink:#2a2420;--muted:#6a6058;--line:#e6ddd2;--accent:#8a4a1f;--accent2:#b86a2e;
+--accent-soft:#f4e6da;--link:#7a3f18;--ok:#2f6b3a;--okbg:#e3f0e4;--warn:#8a5a00;--warnbg:#fbeecf;--no:#6b6259;--nobg:#ece7e0}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+a{color:var(--link)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #d08a4a;outline-offset:2px}
+header.site{background:linear-gradient(135deg,#3a2a3f,#8a4a1f 60%,#b86a2e);color:#fff7ef;padding:28px 20px 24px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+header.site .wrap{padding:0}
+.eyebrow{font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;opacity:.85;margin:0 0 6px}
+h1{font-family:Georgia,"Iowan Old Style","Palatino Linotype",serif;font-weight:600;font-size:clamp(1.5rem,3.2vw,2.3rem);margin:0 0 10px;line-height:1.2}
+.stats{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:.95rem;opacity:.95}
+.stats b{font-weight:700}
+main{padding:22px 0 40px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 1px 2px rgba(60,40,20,.06)}
+.controls{padding:14px 16px;display:grid;grid-template-columns:minmax(220px,2fr) minmax(170px,1.2fr) minmax(110px,.6fr) auto auto;gap:12px;align-items:end}
+.field{display:flex;flex-direction:column;gap:4px;min-width:0}
+.field label,.check{font-size:.8rem;color:var(--muted);font-weight:600}
+input[type=search],select{width:100%;font:inherit;padding:9px 11px;border:1px solid #d9cbbd;border-radius:8px;background:#fff;color:var(--ink)}
+.check{display:flex;align-items:center;gap:8px;padding:9px 0;color:var(--ink);font-size:.92rem;font-weight:500;cursor:pointer;white-space:nowrap}
+.check input{width:18px;height:18px;accent-color:var(--accent)}
+button{font:inherit;cursor:pointer;border-radius:8px;border:1px solid var(--accent);background:var(--accent);color:#fff;padding:9px 14px}
+button.secondary{background:#fff;color:var(--accent)}
+button:disabled{opacity:.45;cursor:default}
+.bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin:16px 2px 8px;font-size:.92rem;color:var(--muted)}
+.tablewrap{overflow-x:auto;border-radius:12px}
+table{width:100%;border-collapse:collapse;font-size:.94rem}
+th,td{padding:10px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+thead th{background:var(--accent-soft);color:#4a2a14;font-size:.8rem;letter-spacing:.04em;text-transform:uppercase;position:sticky;top:0}
+tbody tr:hover{background:#eef6f8}
+td.date{white-space:nowrap;font-variant-numeric:tabular-nums}
+.approx{color:var(--accent);font-weight:700;cursor:help;margin-right:2px;border-bottom:1px dotted var(--accent)}
+td.church{white-space:nowrap}
+.tag{display:inline-block;margin-left:6px;font-size:.72rem;padding:1px 7px;border-radius:999px;background:var(--nobg);color:var(--no);vertical-align:middle}
+.tag.up{background:#e2ecf7;color:#274f7a}
+.alt{display:block;font-size:.8rem;color:var(--muted)}
+.det{margin-left:8px;font-size:.78rem;font-weight:600;white-space:nowrap}
+.pager{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;margin:16px 0 6px}
+.pager .pinfo{min-width:150px;text-align:center;color:var(--muted)}
+.empty{padding:30px;text-align:center;color:var(--muted)}
+section.dir{margin-top:34px}
+details.dirbox>summary{cursor:pointer;list-style:none;padding:16px 18px;font-family:Georgia,serif;font-size:1.25rem;color:#4a2a14}
+details.dirbox>summary::-webkit-details-marker{display:none}
+details.dirbox>summary::before{content:"\25B8";display:inline-block;margin-right:10px;transition:transform .15s}
+details.dirbox[open]>summary::before{transform:rotate(90deg)}
+.dirintro{padding:0 18px 10px;color:var(--muted);font-size:.92rem;margin:0}
+.badge{display:inline-block;font-size:.78rem;font-weight:600;padding:2px 9px;border-radius:999px;white-space:nowrap}
+.badge.active{background:var(--okbg);color:var(--ok)}.badge.stale{background:var(--warnbg);color:var(--warn)}.badge.none{background:var(--nobg);color:var(--no)}
+.note{font-size:.78rem;color:var(--muted);margin-top:3px;max-width:520px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.note:hover{display:block;-webkit-line-clamp:unset}
+.muted{color:var(--muted)} .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap} .nowrap{white-space:nowrap}
+td.links{white-space:nowrap}
+footer{color:var(--muted);font-size:.82rem;text-align:center;padding:10px 20px 30px}
+@media (max-width:860px){.controls{grid-template-columns:1fr 1fr}.controls .field.search{grid-column:1/-1}.check{grid-column:1/-1}}
+@media (max-width:700px){
+ .wrap{padding:0 12px}
+ table.sermons thead{display:none}
+ table.sermons,table.sermons tbody,table.sermons tr,table.sermons td{display:block;width:100%}
+ table.sermons tr{padding:10px 12px;border-bottom:1px solid var(--line)}
+ table.sermons td{border:0;padding:2px 0}
+ table.sermons td.church{font-size:.85rem;color:var(--muted)}
+ table.sermons td.title{font-weight:600}
+ table.sermons td.pastor:not(:empty)::before{content:"Pastor: ";color:var(--muted);font-weight:400}
+ table.sermons td.scr:not(:empty)::before{content:"Scripture: ";color:var(--muted)}
+ table.sermons td.pastor:empty,table.sermons td.scr:empty{display:none}
+ table.dir th:nth-child(2),table.dir td:nth-child(2){display:none}
+ .note{display:none}
+}
+@media print{.controls,.pager,button{display:none}}
+
+
+.xlink{display:inline-block;margin-top:10px;color:#e6f6fa;font-size:.88rem;text-decoration:underline;text-underline-offset:3px}
+.policy{font-size:.82rem;opacity:.9;margin:8px 0 0}
+.status{font-size:.82rem;color:var(--muted);min-height:1.2em}
+a.btnlink{display:inline-block;text-align:center;text-decoration:none;border:1px solid var(--accent);color:var(--accent);background:#fff;border-radius:8px;padding:9px 14px;white-space:nowrap}
+.loading{opacity:.55}
+.songs{display:block;font-size:.8rem;color:var(--muted);margin-top:.15rem}
+</style>
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <p class="allnetworks" style="margin:0 0 10px"><a href="https://ctg-1987.github.io/" style="color:inherit;font-weight:600">&larr; Alliance of Reformed Churches</a></p>
+    <p class="eyebrow">Sermon Archive · Light for the Nations</p>
+    <h1>Light for the Nations Sermons (ARC)</h1>
+    <div class="stats">
+      <span><b>2,491</b> sermons &amp; worship services</span>
+      <span><b>3,267</b> archived entries in total</span>
+      <span><b>9</b> churches with sermons online of 16 in the network</span>
+      <span>Last updated <b>Dec 16, 2026</b></span>
+    </div>
+    <p class="policy">Listings and links only: titles, dates, preachers and scripture as each church publishes them.</p>
+    <p class="pglink"><a href="passages.html" style="display:inline-block;padding:8px 0;color:#fff7ef;font-weight:600">Browse by Bible passage &rarr;</a></p><p style="margin:0 0 12px"><a href="preachers.html" style="display:inline-block;padding:8px 0;margin-right:18px;color:#fff7ef;font-weight:600">Preachers &rarr;</a><a href="churches.html" style="display:inline-block;padding:8px 0;margin-right:18px;color:#fff7ef;font-weight:600">Churches &rarr;</a><a href="series.html" style="display:inline-block;padding:8px 0;margin-right:18px;color:#fff7ef;font-weight:600">Series &rarr;</a><a href="confessions.html" style="display:inline-block;padding:8px 0;margin-right:18px;color:#fff7ef;font-weight:600">Reformed standards &rarr;</a><a href="songs.html" style="display:inline-block;padding:8px 0;margin-right:18px;color:#fff7ef;font-weight:600">Songs &rarr;</a><a href="calendar.html" style="display:inline-block;padding:8px 0;margin-right:18px;color:#fff7ef;font-weight:600">Calendar &rarr;</a></p>
+
+    
+  </div>
+</header>
+<main class="wrap">
+  <section id="archive" aria-labelledby="archive-h">
+    <h2 id="archive-h" style="position:absolute;left:-9999px">Sermon archive</h2>
+    <div class="card controls" role="search">
+      <div class="field search"><label for="q">Search</label>
+        <input type="search" id="q" placeholder="Sermon title, pastor, scripture, church…" autocomplete="off" enterkeyhint="search"></div>
+      <div class="field"><label for="church">Church</label>
+        <select id="church"><option value="">All churches</option><option value="2">Jesus Harvest Church</option><option value="3">Sharon Reformed Church</option><option value="5">Clarkstown Reformed Church</option><option value="6">New Life Community Church</option><option value="9">Minisink Reformed Church</option><option value="11">Addisville Reformed Church</option><option value="12">Sunrise Community Church</option><option value="14">Hope Church</option><option value="15">Newtown Reformed Church</option></select></div>
+      <div class="field"><label for="year">Year</label>
+        <select id="year"><option value="">All years</option><option value="2026">2026</option><option value="2025">2025</option><option value="2024">2024</option><option value="2023">2023</option><option value="2022">2022</option><option value="2021">2021</option><option value="2020">2020</option><option value="2019">2019</option><option value="2018">2018</option><option value="2017">2017</option></select></div>
+      <label class="check" for="others"><input type="checkbox" id="others"> Include upcoming &amp; other uploads</label>
+      <a class="btnlink" href="data/light-for-the-nations-sermons.csv" download>Download CSV</a>
+    </div>
+    <div class="bar"><span id="count" aria-live="polite"></span>
+      <span>Dates marked <span class="approx" title="Approximate date">≈</span> are approximate (tap for details).</span></div>
+    <div class="status" id="status" aria-live="polite"></div>
+    <div class="card tablewrap">
+      <table class="sermons" id="sermons">
+        <thead><tr><th scope="col">Date</th><th scope="col">Church</th><th scope="col">Sermon</th><th scope="col">Pastor</th><th scope="col">Scripture</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+      <div class="empty" id="empty" hidden>No sermons match these filters.</div>
+    </div>
+    <nav class="pager" aria-label="Pagination">
+      <button type="button" id="prev" class="secondary">← Previous</button>
+      <span class="pinfo" id="pinfo" aria-live="polite"></span>
+      <button type="button" id="next" class="secondary">Next →</button>
+    </nav>
+  </section>
+  <section class="dir" aria-labelledby="dir-h">
+    <details class="card dirbox">
+      <summary id="dir-h">Light for the Nations Church Directory (16 Churches)</summary>
+      <p class="dirintro">Every Light for the Nations church in the ARC directory (arc21.org; <a href="https://arc21.org/light-for-the-nations-network" target="_blank" rel="noopener">official network page</a>). Archived count shows regular sermons / all archived entries. Churches without a verified public sermon feed are listed for completeness.</p>
+      <div class="tablewrap">
+      <table class="dir">
+        <thead><tr><th scope="col">Church</th><th scope="col">Location</th><th scope="col">Status</th><th scope="col" class="num">Archived (regular / all)</th><th scope="col">Date range</th><th scope="col">Links</th></tr></thead>
+        <tbody><tr><td><b>Gardiner Christian Church</b><div class="note">The church website says &quot;Listen to Sunday sermons on our Facebook page&quot; (Facebook is never collected). A YouTube channel named &quot;Faith Christian Church Gardiner&quot; could not be tied to this church. Not collected.</div></td><td class="nowrap">Gardiner, NY</td><td><span class="badge none">No verified feed</span></td><td class="num">0 / 0</td><td class="nowrap">—</td><td class="links"><a href="https://gardinerchristianchurch.org/" target="_blank" rel="noopener">Website</a></td></tr><tr><td><b>The Brick Church</b><div class="note">Church website has no sermon archive: /sermon is an old Squarespace demo audio page (&quot;New York Fashion&quot; by The Gloss) and /sermon-1 says &quot;This playlist is empty.&quot; Only Facebook is linked. Not collected.</div></td><td class="nowrap">Spring Valley, NY</td><td><span class="badge none">No verified feed</span></td><td class="num">0 / 0</td><td class="nowrap">—</td><td class="links"><a href="https://www.visitbrickchurch.com/" target="_blank" rel="noopener">Website</a></td></tr><tr><td><b>Jesus Harvest Church</b><div class="note"></div></td><td class="nowrap">Manhasset, NY</td><td><span class="badge active">Active</span></td><td class="num">172 / 179</td><td class="nowrap">Jun 25, 2023 – Dec 13, 2026</td><td class="links"><a href="https://jharvestchurch.com/" target="_blank" rel="noopener">Website</a> · <a href="https://jharvestchurch.com/sunday-service" target="_blank" rel="noopener">Sermons page</a> · <a href="https://www.youtube.com/@JHarvestChurch" target="_blank" rel="noopener">YouTube</a></td></tr><tr><td><b>Sharon Reformed Church</b><div class="note"></div></td><td class="nowrap">Sharon Springs, NY</td><td><span class="badge active">Active</span></td><td class="num">91 / 159</td><td class="nowrap">Mar 17, 2025 – Dec 12, 2026</td><td class="links"><a href="https://sharonreformed.org/" target="_blank" rel="noopener">Website</a> · <a href="https://sharonreformed.org/sermons/" target="_blank" rel="noopener">Sermons page</a> · <a href="https://www.youtube.com/@SharonReformedChurch" target="_blank" rel="noopener">YouTube</a></td></tr><tr><td><b>New Prospect Church</b><div class="note">The church site streams services on Rumble, which returned a 403 challenge page. No YouTube channel tied to this church. Not collected.</div></td><td class="nowrap">Pine Bush, NY</td><td><span class="badge none">No verified feed</span></td><td class="num">0 / 0</td><td class="nowrap">—</td><td class="links"><a href="https://www.newprospectministries.com/" target="_blank" rel="noopener">Website</a> · <a href="https://www.newprospectministries.com/services.html" target="_blank" rel="noopener">Sermons page</a></td></tr><tr><td><b>Clarkstown Reformed Church</b><div class="note"></div></td><td class="nowrap">West Nyack, NY</td><td><span class="badge active">Active</span></td><td class="num">520 / 1,148</td><td class="nowrap">Mar 18, 2020 – Dec 14, 2026</td><td class="links"><a href="https://crcwestnyack.org/" target="_blank" rel="noopener">Website</a> · <a href="https://crcwestnyack.org/category/weekly-message/" target="_blank" rel="noopener">Sermons page</a> · <a href="https://www.youtube.com/@clarkstownreformedchurch9771" target="_blank" rel="noopener">YouTube</a></td></tr><tr><td><b>New Life Community Church</b><div class="note"></div></td><td class="nowrap">Sayville, NY</td><td><span class="badge active">Active</span></td><td class="num">370 / 399</td><td class="nowrap">Mar 21, 2020 – Dec 13, 2026</td><td class="links"><a href="https://www.nlcc-li.com/" target="_blank" rel="noopener">Website</a> · <a href="https://www.nlcc-li.com/service-archive" target="_blank" rel="noopener">Sermons page</a> · <a href="https://www.youtube.com/@newlifestudios5963" target="_blank" rel="noopener">YouTube</a></td></tr><tr><td><b>Comunidad Shalom</b><div class="note">arc21.org lists the ARC site itself as the website. A web search found only a Facebook page (never collected). Not collected.</div></td><td class="nowrap">Austin, TX</td><td><span class="badge none">No verified feed</span></td><td class="num">0 / 0</td><td class="nowrap">—</td><td class="links"></td></tr><tr><td><b>The First Reformed Church of the Palisades</b><div class="note">The church website says services &quot;can also be seen on our Facebook page live&quot; (Facebook is never collected). No other sermon listing found. Not collected.</div></td><td class="nowrap">Fort Lee, NJ</td><td><span class="badge none">No verified feed</span></td><td class="num">0 / 0</td><td class="nowrap">—</td><td class="links"><a href="https://www.frcpal.org/" target="_blank" rel="noopener">Website</a></td></tr><tr><td><b>Minisink Reformed Church</b><div class="note">Sermons from the public sermon archive on minisinkchurch.com (title, scripture, date, speaker). Entries link to the sermon archive page. Audio files are not downloaded.</div></td><td class="nowrap">Montague, NJ</td><td><span class="badge active">Active</span></td><td class="num">26 / 26</td><td class="nowrap">May 3, 2026 – Dec 13, 2026</td><td class="links"><a href="https://minisinkchurch.com/" target="_blank" rel="noopener">Website</a> · <a href="https://minisinkchurch.com/sermons/" target="_blank" rel="noopener">Sermons page</a></td></tr><tr><td><b>Brick Reformed Church</b><div class="note">arc21.org lists only Facebook (never collected). Not collected.</div></td><td class="nowrap">Montgomery, NY</td><td><span class="badge none">No verified feed</span></td><td class="num">0 / 0</td><td class="nowrap">—</td><td class="links"></td></tr><tr><td><b>Addisville Reformed Church</b><div class="note"></div></td><td class="nowrap">Richboro, PA</td><td><span class="badge active">Active</span></td><td class="num">107 / 112</td><td class="nowrap">Aug 13, 2017 – Dec 13, 2026</td><td class="links"><a href="https://addisville.org/" target="_blank" rel="noopener">Website</a> · <a href="https://addisville.org/sermons-1" target="_blank" rel="noopener">Sermons page</a> · <a href="https://www.youtube.com/@addisville" target="_blank" rel="noopener">YouTube</a></td></tr><tr><td><b>Sunrise Community Church</b><div class="note"></div></td><td class="nowrap">Tulare, CA</td><td><span class="badge active">Active</span></td><td class="num">383 / 414</td><td class="nowrap">Feb 9, 2020 – Dec 13, 2026</td><td class="links"><a href="https://www.sunrisecommunity.org/" target="_blank" rel="noopener">Website</a> · <a href="https://www.sunrisecommunity.org/sermons" target="_blank" rel="noopener">Sermons page</a> · <a href="https://www.youtube.com/@sunrisecommunity" target="_blank" rel="noopener">YouTube</a></td></tr><tr><td><b>Harvest Christian Community Church</b><div class="note">The church website did not respond on 2026-12-16 (connection closed over http and https; a web fetch returned HTTP 500). No YouTube channel could be tied to this church. Not collected.</div></td><td class="nowrap">Wheat Ridge, CO</td><td><span class="badge none">No verified feed</span></td><td class="num">0 / 0</td><td class="nowrap">—</td><td class="links"><a href="https://harvestchristiancommunity.church/" target="_blank" rel="noopener">Website</a></td></tr><tr><td><b>Hope Church</b><div class="note">Sermons from the public sermon archive on hrcmonte.org (monthly lists plus each sermon page: date, speaker, passage). Entries link to the sermon page. Media files are not downloaded.</div></td><td class="nowrap">Montevideo, MN</td><td><span class="badge active">Active</span></td><td class="num">455 / 455</td><td class="nowrap">Dec 24, 2017 – Dec 13, 2026</td><td class="links"><a href="https://hrcmonte.org/" target="_blank" rel="noopener">Website</a> · <a href="https://hrcmonte.org/sermons-5/" target="_blank" rel="noopener">Sermons page</a></td></tr><tr><td><b>Newtown Reformed Church</b><div class="note"></div></td><td class="nowrap">Newtown, PA</td><td><span class="badge active">Active</span></td><td class="num">367 / 375</td><td class="nowrap">Apr 5, 2020 – Dec 13, 2026</td><td class="links"><a href="https://www.newtownchurch.com/" target="_blank" rel="noopener">Website</a> · <a href="https://www.newtownchurch.com/podcasts/media" target="_blank" rel="noopener">Sermons page</a> · <a href="https://www.youtube.com/@newtownreformedchurch6021" target="_blank" rel="noopener">YouTube</a></td></tr></tbody>
+      </table>
+      </div>
+    </details>
+  </section>
+</main>
+<footer>Compiled from each church's public YouTube channel (YouTube Data API listings; no transcripts) and public church-website sermon archives, with sermon details and song titles from public church bulletins only where the service matches clearly. Pastor and scripture are shown only when the source lists them. Page built Dec 16, 2026 9:20 PM ET. <a class="corr" href="correction.html" rel="nofollow">Send a correction</a> · <a class="sugg" href="suggest.html" rel="nofollow">Suggest a feature</a> · <a class="howto" href="https://ctg-1987.github.io/how-to.html">How to use this site</a></footer>
+<script type="application/json" id="meta">{"churches":["Gardiner Christian Church","The Brick Church","Jesus Harvest Church","Sharon Reformed Church","New Prospect Church","Clarkstown Reformed Church","New Life Community Church","Comunidad Shalom","The First Reformed Church of the Palisades","Minisink Reformed Church","Brick Reformed Church","Addisville Reformed Church","Sunrise Community Church","Harvest Christian Community Church","Hope Church","Newtown Reformed Church"],"years":["2026","2025","2024","2023","2022","2021","2020","2019","2018","2017"],"counts":{"2":{"2026":[46,53],"2025":[52,52],"2024":[48,48],"2023":[26,26]},"3":{"2026":[44,64],"2025":[47,95]},"5":{"2026":[90,135],"2025":[53,56],"2024":[54,57],"2023":[56,59],"2022":[79,102],"2021":[83,305],"2020":[105,434]},"6":{"2026":[82,86],"2025":[56,57],"2024":[50,51],"2023":[46,46],"2022":[51,52],"2021":[49,50],"2020":[36,57]},"11":{"2026":[52,55],"2025":[54,56],"2017":[1,1]},"12":{"2026":[50,58],"2025":[52,52],"2024":[61,63],"2023":[60,61],"2022":[56,58],"2021":[55,58],"2020":[49,64]},"15":{"2026":[51,53],"2025":[53,54],"2024":[55,56],"2023":[56,57],"2022":[54,55],"2021":[54,55],"2020":[44,45]},"9":{"2026":[26,26]},"14":{"2018":[43,43],"2019":[51,51],"2020":[53,53],"2021":[52,52],"2022":[51,51],"2023":[51,51],"2024":[53,53],"2025":[49,49],"2026":[50,50],"2017":[2,2]}},"yearSizes":{"2026":580,"2025":471,"2024":328,"2023":300,"2022":318,"2021":520,"2020":653,"2019":51,"2018":43,"2017":3},"version":"202612162120","sp":1}</script>
+<script>function SGK(t){t=String(t||'');try{t=t.normalize('NFKD').replace(/[\u0300-\u036f]/g,'');}catch(e){}var m=t.toLowerCase().replace(/[\u2018\u2019'\x60]/g,'').match(/[a-z0-9]+/g);return m?m.join('-').slice(0,80).replace(/-+$/,''):'';}
+function SGL(sp,a){a.forEach(function(t,i){if(i)sp.appendChild(document.createTextNode(' \u00b7 '));var k=SGK(t);if(k){var x=document.createElement('a');x.href='songs/'+k+'.html';x.textContent=t;sp.appendChild(x);}else sp.appendChild(document.createTextNode(t));});}
+(function(){
+"use strict";
+var M = JSON.parse(document.getElementById('meta').textContent);
+var SPG = M.sp ? 1 : 0;
+function sgOf(r){ if (!SPG) return ''; if (r[12]) return r[12]; if (!r[7]) return ''; var m = /[?&]v=([\w-]{11})/.exec(r[6] || ''); return m ? m[1] : ''; }
+var CH = M.churches, PER = 50, MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+var $ = function(id){ return document.getElementById(id); };
+var q = $('q'), fc = $('church'), fy = $('year'), fo = $('others'), body = $('rows'), count = $('count'), status = $('status'),
+    prev = $('prev'), next = $('next'), pinfo = $('pinfo'), empty = $('empty'), tbl = $('sermons');
+var page = 1, token = 0, chunks = {}, pf = null, pfLoading = null, lastSearch = null;
+function num(n){ return n.toLocaleString('en-US'); }
+function fmtDate(n){ var t = String(n); return MON[+t.slice(4,6)-1] + ' ' + (+t.slice(6,8)) + ', ' + t.slice(0,4); }
+function el(tag, cls, text){ var x = document.createElement(tag); if (cls) x.className = cls; if (text != null) x.textContent = text; return x; }
+function chunk(y){
+  if (!chunks[y]) chunks[y] = fetch('data/y' + y + '.json?v=' + M.version).then(function(r){ if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+    .catch(function(e){ delete chunks[y]; throw e; });
+  return chunks[y];
+}
+function yearCount(y, c, inc){
+  var k = inc ? 1 : 0, n = 0;
+  if (c >= 0) { var cc = M.counts[String(c)]; return cc && cc[y] ? cc[y][k] : 0; }
+  for (var ci in M.counts) { var v = M.counts[ci][y]; if (v) n += v[k]; }
+  return n;
+}
+// row: [date, church, title, alt, pastor, scripture, url, regular, approx, approxNote, tag]
+// row: [date, church, title, alt, pastor, scripture, url, regular, approx, approxNote, tag, songs?]
+function rowFromMeta(m){ return [+m.d, +m.c, m.title || '', m.alt || '', m.p || '', m.s || '', m.u || '', 1, m.ap ? 1 : 0, m.ap || '', m.tag || '', m.so || '']; }
+function render(rows, total, pages, start){
+  body.textContent = '';
+  var frag = document.createDocumentFragment();
+  rows.forEach(function(r){
+    var tr = document.createElement('tr'), td = el('td', 'date');
+    if (r[8]) { var a = el('span', 'approx', '\u2248'); a.title = r[9]; a.setAttribute('aria-label', r[9]); a.tabIndex = 0; a.setAttribute('role', 'button');
+      a.addEventListener('click', function(){ var n = td.querySelector('.alt'); if (n) td.removeChild(n); else td.appendChild(el('span', 'alt', r[9])); });
+      td.appendChild(a); }
+    td.insertBefore(document.createTextNode(fmtDate(r[0])), td.firstChild && td.firstChild.nextSibling);
+    tr.appendChild(td);
+    tr.appendChild(el('td', 'church', CH[r[1]]));
+    var tt = el('td', 'title');
+    var sg = sgOf(r); if (sg) { var link = el('a', null, r[2]); link.href = 's/' + sg + '.html'; tt.appendChild(link); } else if (r[6]) { var link = el('a', null, r[2]); link.href = r[6]; link.target = '_blank'; link.rel = 'noopener noreferrer'; tt.appendChild(link); }
+    else tt.appendChild(document.createTextNode(r[2]));
+    if (r[10]) tt.appendChild(el('span', 'tag' + (r[10].indexOf('Upcoming') === 0 ? ' up' : ''), r[10]));
+    if (r[3]) tt.appendChild(el('span', 'alt', r[3]));
+    if (r[11]) { var sgx = el('span', 'songs', 'Songs: '); SGL(sgx, r[11].split(' \u00b7 ')); tt.appendChild(sgx); }
+    if (sg && r[6]) { var dl = el('a', 'det', /(?:youtube\.com|youtu\.be)\//.test(r[6]) ? 'YouTube' : 'Source'); dl.href = r[6]; dl.target = '_blank'; dl.rel = 'noopener noreferrer'; tt.appendChild(dl); }
+    tr.appendChild(tt);
+    tr.appendChild(el('td', 'pastor', r[4]));
+    tr.appendChild(el('td', 'scr', r[5]));
+    frag.appendChild(tr);
+  });
+  body.appendChild(frag);
+  var inc = fo.checked, end = start + rows.length;
+  count.textContent = total ? (num(total) + ' matching ' + (inc ? 'entries' : 'sermons') + ' \u00b7 showing ' + num(start + 1) + '\u2013' + num(end)) : 'No matching sermons';
+  pinfo.textContent = 'Page ' + num(page) + ' of ' + num(pages);
+  prev.disabled = page <= 1; next.disabled = page >= pages;
+  empty.hidden = total > 0; tbl.hidden = total === 0;
+  tbl.classList.remove('loading');
+}
+function fail(e){ status.textContent = 'Could not load sermons (' + (e && e.message || e) + '). Check your connection and try again.'; tbl.classList.remove('loading'); }
+function browse(my){
+  var c = fc.value === '' ? -1 : +fc.value, y = fy.value, inc = fo.checked;
+  var years = y ? [y] : M.years, total = 0, ns = [];
+  years.forEach(function(yy){ var n = yearCount(yy, c, inc); ns.push(n); total += n; });
+  var pages = Math.max(1, Math.ceil(total / PER)); if (page > pages) page = pages;
+  var start = (page - 1) * PER, end = Math.min(start + PER, total), need = [], acc = 0;
+  years.forEach(function(yy, i){ var a0 = acc, a1 = acc + ns[i]; acc = a1; if (ns[i] && a1 > start && a0 < end) need.push({y: yy, from: Math.max(0, start - a0), to: Math.min(ns[i], end - a0)}); });
+  if (!need.length) { render([], total, pages, start); return; }
+  tbl.classList.add('loading');
+  Promise.all(need.map(function(n){ return chunk(n.y); })).then(function(lists){
+    if (my !== token) return;
+    var out = [];
+    lists.forEach(function(rows, i){
+      var f = rows.filter(function(r){ return (inc || r[7]) && (c < 0 || r[1] === c); });
+      out = out.concat(f.slice(need[i].from, need[i].to));
+    });
+    status.textContent = '';
+    render(out, total, pages, start);
+  }, fail);
+}
+function loadPf(){
+  if (pf) return Promise.resolve(pf);
+  if (!pfLoading) pfLoading = import(new URL('pagefind/pagefind.js', document.baseURI).href).then(function(m){ pf = m; return m.options({excerptLength: 0}).then(function(){ return m; }); })
+    .catch(function(e){ pfLoading = null; throw e; });
+  return pfLoading;
+}
+function search(my){
+  var term = q.value.trim(), c = fc.value, y = fy.value, inc = fo.checked;
+  var filters = {}; if (c !== '') filters.church = c; if (y) filters.year = y; if (!inc) filters.kind = 'sermon';
+  var key = JSON.stringify([term, filters]);
+  tbl.classList.add('loading'); status.textContent = pf ? '' : 'Loading search\u2026';
+  var go = (lastSearch && lastSearch.key === key) ? Promise.resolve(lastSearch.res) :
+    loadPf().then(function(m){ return m.search(term, {filters: filters, sort: {date: 'desc'}}); }).then(function(res){ lastSearch = {key: key, res: res}; return res; });
+  go.then(function(res){
+    if (my !== token || !res) return;
+    var total = res.results.length, pages = Math.max(1, Math.ceil(total / PER)); if (page > pages) page = pages;
+    var start = (page - 1) * PER, slice = res.results.slice(start, start + PER);
+    return Promise.all(slice.map(function(r){ return r.data(); })).then(function(ds){
+      if (my !== token) return;
+      status.textContent = '';
+      render(ds.map(function(d){ var r = rowFromMeta(d.meta || {}); if (d.meta && d.meta.tag) r[7] = 0; return r; }), total, pages, start);
+    });
+  }).catch(fail);
+}
+function apply(){ var my = ++token; if (q.value.trim()) search(my); else browse(my); }
+var deb = null;
+function reset(){ page = 1; apply(); }
+q.addEventListener('input', function(){ clearTimeout(deb); deb = setTimeout(reset, 250); });
+q.addEventListener('focus', function(){ loadPf().catch(function(){}); }, {once: true});
+fc.addEventListener('change', reset); fy.addEventListener('change', reset);
+fo.addEventListener('change', function(){
+  for (var o = 0; o < fc.options.length; o++) { var op = fc.options[o]; if (op.value === '') continue;
+    var cc = M.counts[op.value] || {}, n = 0; for (var yy in cc) n += cc[yy][fo.checked ? 1 : 0];
+    op.textContent = CH[+op.value] + ' (' + num(n) + ')'; }
+  reset(); });
+prev.addEventListener('click', function(){ if (page > 1) { page--; apply(); top(); } });
+next.addEventListener('click', function(){ page++; apply(); top(); });
+function top(){ var t = $('archive'); if (t && t.scrollIntoView) t.scrollIntoView({behavior: 'smooth', block: 'start'}); }
+fo.dispatchEvent(new Event('change'));
+})();
+</script>
+<script src="scripture-links.js?v=3cb7cfd6" defer></script>
+<script>(function(){var H='#toggle-goatcounter';function show(m,ok){var d=document.createElement('div');d.setAttribute('role','status');d.style.cssText='position:fixed;top:0;left:0;right:0;z-index:2147483647;box-sizing:border-box;padding:18px 60px 18px 16px;color:#fff;background:'+(ok?'#14532d':'#7f1d1d')+';font:600 20px/1.35 -apple-system,system-ui,Helvetica,Arial,sans-serif;box-shadow:0 4px 18px rgba(0,0,0,.35)';var t=document.createElement('span');t.textContent=m;d.appendChild(t);var p=location.pathname.split('/')[1];if(p){var a=document.createElement('a');a.href='/'+p+'/counting.html';a.textContent=' Check status';a.style.cssText='color:#fff;text-decoration:underline;font-weight:600;white-space:nowrap';d.appendChild(a);}var b=document.createElement('button');b.type='button';b.textContent='×';b.setAttribute('aria-label','Close');b.style.cssText='position:absolute;top:6px;right:6px;width:44px;height:44px;border:0;border-radius:22px;background:rgba(255,255,255,.25);color:#fff;font:700 28px/1 -apple-system,system-ui,sans-serif;cursor:pointer';b.onclick=function(){d.parentNode&&d.parentNode.removeChild(d)};d.appendChild(b);(document.body||document.documentElement).appendChild(d);}function run(){if(location.hash!==H)return;var r;try{if(localStorage.getItem('skipgc')==='t'){localStorage.removeItem('skipgc');r=1}else{localStorage.setItem('skipgc','t');r=0}}catch(e){r=-1}show(r===0?'Your visits are NOT counted on this browser (both sermon sites).':r===1?'Your visits ARE counted again on this browser.':'This browser would not let the site save the setting (private browsing?). Use the status page instead.',r===0);try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}run();window.addEventListener('hashchange',run);})();</script><script data-goatcounter="https://harvestsermons.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<!--plinks--><script src="preacher-links.js" defer></script>
+</body>
+</html>

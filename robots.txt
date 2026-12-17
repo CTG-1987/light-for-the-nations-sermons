@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ctg-1987.github.io/light-for-the-nations-sermons/sitemap.xml
