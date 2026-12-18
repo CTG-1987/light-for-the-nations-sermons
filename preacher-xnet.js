@@ -1,6 +1,6 @@
 /* Cross-network preacher links (flag link_preachers_cross_network). Adds "Also on <other network> (N sermons)" on a preacher's section of preachers.html. */
 (function(){
-var X={"russ-siders":[["Grow Sermons",1,"https://ctg-1987.github.io/grow-sermons/preachers.html#russ-siders"]]};
+var X={"russ-siders":[["Grow Sermons",1,"https://reformedsermonarchive.org/grow-sermons/preachers.html#russ-siders"]]};
 if(!/preachers\.html$/.test(location.pathname))return;
 function slugAt(){try{return decodeURIComponent((location.hash||'').replace(/^#/,''));}catch(e){return '';}}
 function put(){var s=slugAt(),x=X[s],v=document.getElementById('view');if(!v)return;var old=v.querySelector('p.xnet');

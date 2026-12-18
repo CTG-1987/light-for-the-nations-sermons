@@ -2,7 +2,7 @@
 
 Sermon **metadata** archive for the Light for the Nations network of the Alliance of Reformed Churches (ARC): 16 churches (NY, NJ, PA, CA, CO, MN, TX).
 
-- Live site: https://ctg-1987.github.io/light-for-the-nations-sermons/
+- Live site: https://reformedsermonarchive.org/light-for-the-nations-sermons/
 - Repo: https://github.com/CTG-1987/light-for-the-nations-sermons (GitHub Pages, branch `main`, root)
 - Official network page: https://arc21.org/light-for-the-nations-network
 
